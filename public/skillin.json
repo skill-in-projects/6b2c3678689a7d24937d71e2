@@ -1,0 +1,10 @@
+{
+  "name": "Cat Sitter Booking",
+  "brief": "Cat Sitter Booking lets cat owners book a sitter to visit their cat while they are away. Owners pick a day and time and follow each booking's status in My bookings. The operator view lists every booking, newest first, so the team can see what is waiting.",
+  "pages": [
+    {"name": "Home", "path": "/"},
+    {"name": "Book a visit", "path": "/#/book"},
+    {"name": "My bookings", "path": "/#/bookings"},
+    {"name": "Operator view", "path": "/#/operator"}
+  ]
+}
