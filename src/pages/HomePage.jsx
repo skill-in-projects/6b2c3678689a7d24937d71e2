@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
+import GingerCat from '../components/GingerCat.jsx'
 
 export default function HomePage() {
   return (
     <section className="hero">
+      <GingerCat className="hero-cat" />
       <p className="eyebrow">Away from home?</p>
       <h1>A sitter visits your cat while you are away</h1>
       <p className="lead">

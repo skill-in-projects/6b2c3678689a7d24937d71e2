@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import { OWNER_KEY } from '../bookingUtils.js'
+import GingerCat from '../components/GingerCat.jsx'
 
 const emptyForm = { ownerName: '', catName: '', visitAt: '', notes: '' }
 
@@ -46,6 +47,7 @@ export default function BookVisitPage() {
 
   return (
     <section className="narrow">
+      <GingerCat className="side-cat" />
       <h1>Book a visit</h1>
       <p className="lead">Choose when the sitter should come to see your cat.</p>
 
