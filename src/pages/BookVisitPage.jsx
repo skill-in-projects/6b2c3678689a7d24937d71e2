@@ -36,7 +36,7 @@ export default function BookVisitPage() {
         body: JSON.stringify(form),
       })
       localStorage.setItem(OWNER_KEY, form.ownerName.trim())
-      setMessage('Booked! Your visit is waiting to be confirmed.')
+      setMessage('Received! Your booking is in the queue and will be checked shortly.')
       setForm({ ...emptyForm, ownerName: form.ownerName })
     } catch (err) {
       setError(err.message)

@@ -7,13 +7,21 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Home (`/`): what the app does, with buttons to book or see bookings.
 - Book a visit (`#/book`): name, cat's name, visit date and time, notes. Pressing Book saves the booking.
 - My bookings (`#/bookings`): the bookings for one owner name, with their status. The name is remembered on this device.
-- Operator view (`#/operator`): every booking, newest first, refreshed every 10 seconds.
+- Operator view (`#/operator`): every booking, newest first, refreshed every 3 seconds. Shows each job's status (waiting, in progress, done, rejected).
 
 ## API endpoints (backend)
 - `POST /api/bookings`: save a booking. Body: `ownerName`, `catName`, `visitAt`, `notes`.
 - `GET /api/bookings`: all bookings (operator view).
 - `GET /api/bookings?owner=NAME`: bookings for one owner (my bookings).
-- Table: `public.bookings`, created on first use.
+- Table: `public.booking_jobs` (the queue and the booking in one row), created on first use. Status: waiting, in_progress, done, rejected.
+- Table `public.stand_in_calendar_slots`: one row per visit time the stand-in sitter calendar has taken.
+- The old `public.bookings` table is no longer used.
+
+## Queue (step 1: a queue separates asking from doing)
+- Book saves a job as "waiting" and answers at once.
+- A background worker takes the oldest waiting job, marks it "in_progress", asks the stand-in sitter calendar (4 seconds per call, one booking per visit time), then marks it "done" or "rejected" with a note.
+- My bookings and the Operator view refresh every 3 seconds while a job is still waiting or in progress.
+- Known gaps, for later steps: a job stuck "in_progress" after a crash or error stays that way; no retries yet.
 
 ## Decisions the user made
 - App name: Cat Sitter Booking. Design: owners book and pay, a queue passes each booking to the sitter's calendar and a payment provider.

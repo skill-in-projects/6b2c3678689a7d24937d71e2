@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api.js'
-import { OWNER_KEY, formatDate, statusLabel } from '../bookingUtils.js'
+import { OWNER_KEY, formatDate, isPending, statusLabel } from '../bookingUtils.js'
 
 export default function MyBookingsPage() {
   const [name, setName] = useState('')
   const [bookings, setBookings] = useState([])
-  const [searched, setSearched] = useState(false)
+  const [searchedName, setSearchedName] = useState('')
   const [error, setError] = useState('')
 
   const load = useCallback(async (owner) => {
@@ -14,11 +14,20 @@ export default function MyBookingsPage() {
     try {
       const data = await api(`/api/bookings?owner=${encodeURIComponent(owner)}`)
       setBookings(data)
-      setSearched(true)
+      setSearchedName(owner)
     } catch (err) {
       setError(err.message)
     }
   }, [])
+
+  const pending = bookings.some((booking) => isPending(booking.status))
+
+  // While a booking is still in the queue, check its status every few seconds.
+  useEffect(() => {
+    if (!pending) return
+    const timer = setInterval(() => load(searchedName), 3000)
+    return () => clearInterval(timer)
+  }, [pending, searchedName, load])
 
   // Remember the name from the last booking, so the list opens on it.
   useEffect(() => {
@@ -56,7 +65,7 @@ export default function MyBookingsPage() {
 
       {error && <p className="error">{error}</p>}
 
-      {searched && bookings.length === 0 && (
+      {searchedName && bookings.length === 0 && (
         <p className="empty">
           No bookings for this name yet. <Link to="/book">Book a visit</Link>
         </p>
@@ -69,6 +78,7 @@ export default function MyBookingsPage() {
               <h2>{booking.catName}</h2>
               <p>{formatDate(booking.visitAt)}</p>
               {booking.notes && <p className="muted">{booking.notes}</p>}
+              {booking.resultNote && <p className="muted">{booking.resultNote}</p>}
             </div>
             <span className="badge">{statusLabel(booking.status)}</span>
           </article>

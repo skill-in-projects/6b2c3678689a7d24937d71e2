@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { formatDate, statusLabel } from '../bookingUtils.js'
 
-const REFRESH_SECONDS = 10
+const REFRESH_SECONDS = 3
 
 export default function OperatorPage() {
   const [bookings, setBookings] = useState([])
@@ -64,6 +64,7 @@ export default function OperatorPage() {
                   <td>{formatDate(booking.visitAt)}</td>
                   <td>
                     <span className="badge">{statusLabel(booking.status)}</span>
+                    {booking.resultNote && <div className="muted">{booking.resultNote}</div>}
                   </td>
                   <td>{formatDate(booking.createdAt)}</td>
                 </tr>
