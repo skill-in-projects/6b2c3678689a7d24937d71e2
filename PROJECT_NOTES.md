@@ -17,6 +17,12 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Table `public.stand_in_calendar_slots`: one row per visit time the stand-in sitter calendar has taken.
 - The old `public.bookings` table is no longer used.
 
+## Reviews (owners rate the sitter)
+- Reviews page (`#/reviews`), linked from the menu: a rating from 1 to 5 (dropdown), a comment and the owner's name. The page shows the average and every review, newest first.
+- There is one stand-in sitter, so reviews are about the sitter in general (no sitter name field).
+- Table `public.sitter_reviews`, created on first use. Rating must be 1 to 5; comment up to 1000 characters.
+- API: `GET /api/reviews` (all, newest first, up to 100), `POST /api/reviews` (body: `ownerName`, `rating`, `comment`).
+
 ## Queue (step 1: a queue separates asking from doing)
 - Book saves a job as "waiting" and answers at once.
 - A background worker takes the oldest waiting job, marks it "in_progress", asks the stand-in sitter calendar (4 seconds per call, one booking per visit time), then marks it "done" or "rejected" with a note.

@@ -5,6 +5,7 @@
     {"name": "Home", "path": "/"},
     {"name": "Book a visit", "path": "/#/book"},
     {"name": "My bookings", "path": "/#/bookings"},
+    {"name": "Reviews", "path": "/#/reviews"},
     {"name": "Operator view", "path": "/#/operator"}
   ]
 }
