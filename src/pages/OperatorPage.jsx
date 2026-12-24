@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { formatDate, statusLabel } from '../bookingUtils.js'
+import DeadLettersPanel from '../components/DeadLettersPanel.jsx'
 import PaymentsPanel from '../components/PaymentsPanel.jsx'
 
 const REFRESH_SECONDS = 3
@@ -95,6 +96,7 @@ export default function OperatorPage() {
         </div>
       )}
 
+      <DeadLettersPanel />
       <PaymentsPanel />
     </section>
   )

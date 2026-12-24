@@ -31,6 +31,15 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - A clash for the same visit time still ends as "rejected" at once, with no retry.
 - Decision still open (the user decides): how long to keep retrying during an outage before giving up. Currently 4 tries.
 
+## Jobs that gave up (step 4: jobs that can never succeed)
+- A booking whose 4 calendar tries all fail, and a payment that is still not charged after 4 tries, go to the table `public.dead_letter_jobs` and to the "Jobs that gave up" list on the Operator view.
+- Each row shows the kind, booking number, owner, tries, the last answer, the money already captured (from the payment ledger) and the decision.
+- Operator buttons: "Try again" (the job goes back in its queue with tries reset; status "retried") and "Close" (status "closed").
+- API: `GET /api/deadletters`, `POST /api/deadletters/{id}/retry`, `POST /api/deadletters/{id}/close`.
+- The stand-in payment never refuses a charge, so payment rows only appear if its charge keeps failing.
+- Alert (email or Slack) is not built yet: it needs a messaging service added under Integrations.
+- Decision still open (the user decides, per kind): retry, let the system settle it alone, or put it in front of a person. Currently every kind goes to the list for a person.
+
 ## Decisions the user made
 - App name: Cat Sitter Booking. Design: owners book and pay, a queue passes each booking to the sitter's calendar and a payment provider.
 - Skill path: Message queues and retries. The queue, retries, duplicate handling and dead-letter steps are not built yet; each one is designed with the Mentor first.
