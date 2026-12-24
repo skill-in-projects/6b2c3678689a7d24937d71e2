@@ -5,6 +5,8 @@ import BookVisitPage from './pages/BookVisitPage.jsx'
 import MyBookingsPage from './pages/MyBookingsPage.jsx'
 import OperatorPage from './pages/OperatorPage.jsx'
 import ReviewsPage from './pages/ReviewsPage.jsx'
+import SittersPage from './pages/SittersPage.jsx'
+import SitterPage from './pages/SitterPage.jsx'
 import RestingPage from './pages/RestingPage.jsx'
 import './App.css'
 
@@ -29,6 +31,7 @@ export default function App() {
         <nav className="nav">
           <NavLink to="/book">Book a visit</NavLink>
           <NavLink to="/bookings">My bookings</NavLink>
+          <NavLink to="/sitters">Sitters</NavLink>
           <NavLink to="/reviews">Reviews</NavLink>
           <NavLink to="/operator">Operator view</NavLink>
         </nav>
@@ -40,6 +43,8 @@ export default function App() {
           <Route path="/book" element={<BookVisitPage />} />
           <Route path="/bookings" element={<MyBookingsPage />} />
           <Route path="/operator" element={<OperatorPage />} />
+          <Route path="/sitters" element={<SittersPage />} />
+          <Route path="/sitters/:id" element={<SitterPage />} />
           <Route path="/reviews" element={<ReviewsPage />} />
         </Routes>
       </main>

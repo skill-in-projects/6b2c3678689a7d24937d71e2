@@ -26,6 +26,14 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Home page shows the average rating and the number of reviews, with a link to Reviews.
 - No sign-in yet, so anyone can delete any review (decided by the user to add delete; sign-in would limit it later).
 
+## Sitters
+- Sitters page (`#/sitters`): a list of sitters with name, city, price per visit and a short bio, with a search by city (partial, any case). Each card links to its details page.
+- Sitter details page (`#/sitters/{id}`): the sitter, the average rating, its own reviews, and a form to leave a review for this sitter.
+- Table `public.sitters` (created on first use, with 5 example sitters when empty): name, city, price_per_visit (whole number, no currency sign yet), bio.
+- Reviews left on a sitter's page are saved with that sitter (`sitter_id` in `public.sitter_reviews`). Reviews from the Reviews page have no sitter and still show on the Reviews page and in the Home average.
+- API: `GET /api/sitters?city=` (list), `GET /api/sitters/{id}`, `GET /api/sitters/{id}/reviews`, `POST /api/sitters/{id}/reviews` (body: `ownerName`, `rating`, `comment`).
+- Assumption: the 5 example sitters are made-up names for practice; the user has not chosen a currency for prices.
+
 ## Queue (step 1: a queue separates asking from doing)
 - Book saves a job as "waiting" and answers at once.
 - A background worker takes the oldest waiting job, marks it "in_progress", asks the stand-in sitter calendar (4 seconds per call, one booking per visit time), then marks it "done" or "rejected" with a note.
