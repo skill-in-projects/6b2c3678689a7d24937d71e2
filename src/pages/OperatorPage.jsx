@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api.js'
 import { formatDate, statusLabel } from '../bookingUtils.js'
+import PaymentsPanel from '../components/PaymentsPanel.jsx'
 
 const REFRESH_SECONDS = 3
 
@@ -93,6 +94,8 @@ export default function OperatorPage() {
           </table>
         </div>
       )}
+
+      <PaymentsPanel />
     </section>
   )
 }
