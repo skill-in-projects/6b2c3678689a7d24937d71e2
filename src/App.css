@@ -193,6 +193,40 @@ label {
   font-size: 0.95rem;
 }
 
+.visit-picker {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.day-picker {
+  justify-self: start;
+  margin: 0;
+  font-weight: 400;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.day-picker .rdp-day_button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font: inherit;
+}
+
+.day-picker .rdp-selected .rdp-day_button {
+  background: var(--teal);
+  color: #fff;
+}
+
+.day-picker .rdp-disabled .rdp-day_button {
+  color: #b0b8c1;
+  text-decoration: line-through;
+}
+
 input,
 textarea {
   font: inherit;
