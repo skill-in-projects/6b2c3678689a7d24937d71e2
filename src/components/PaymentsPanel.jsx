@@ -40,6 +40,17 @@ export default function PaymentsPanel() {
     }
   }
 
+  // Test switch: the next charge is refused, so the job goes to the list for a person.
+  async function declineNextCharge() {
+    setTestMessage('')
+    try {
+      await api('/api/payments/decline-next-charge', { method: 'POST' })
+      setTestMessage('The next charge will be refused. Press Book on a visit to watch.')
+    } catch (err) {
+      setTestMessage(err.message)
+    }
+  }
+
   function jobStatus(job) {
     if (job.status === 'waiting') return 'Waiting to be charged'
     if (job.status === 'done') return 'Charged'
@@ -58,9 +69,14 @@ export default function PaymentsPanel() {
             </p>
           )}
         </div>
-        <button type="button" className="button secondary" onClick={loseNextReply}>
-          Test: lose the reply after the next charge
-        </button>
+        <div className="actions">
+          <button type="button" className="button secondary" onClick={loseNextReply}>
+            Test: lose the reply after the next charge
+          </button>
+          <button type="button" className="button secondary" onClick={declineNextCharge}>
+            Test: decline the next charge
+          </button>
+        </div>
       </div>
 
       {testMessage && <p className="success">{testMessage}</p>}

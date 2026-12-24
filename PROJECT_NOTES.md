@@ -36,12 +36,12 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Each row shows the kind, booking number, owner, tries, the last answer, the money already captured (from the payment ledger) and the decision.
 - Operator buttons: "Try again" (the job goes back in its queue with tries reset; status "retried") and "Close" (status "closed").
 - API: `GET /api/deadletters`, `POST /api/deadletters/{id}/retry`, `POST /api/deadletters/{id}/close`.
-- The stand-in payment never refuses a charge, so payment rows only appear if its charge keeps failing.
-- Alert (email or Slack) is not built yet: it needs a messaging service added under Integrations.
-- Decision still open (the user decides, per kind): retry, let the system settle it alone, or put it in front of a person. Currently every kind goes to the list for a person.
+- Decided by the user: a sitter calendar that never answers goes to a person (after its 4 tries). A payment the provider declines goes to a person at once, with no automatic retry. Nothing is settled by the system alone.
+- Operator view test: "Test: decline the next charge" makes the next charge refused, so its job lands in the list.
+- No email or Slack alert: the user decided to skip it.
 
 ## Decisions the user made
 - App name: Cat Sitter Booking. Design: owners book and pay, a queue passes each booking to the sitter's calendar and a payment provider.
-- Skill path: Message queues and retries. The queue, retries, duplicate handling and dead-letter steps are not built yet; each one is designed with the Mentor first.
+- Skill path: Message queues and retries. Steps 1 to 4 (queue, retries, duplicate handling, jobs that gave up) are built; each step is designed with the Mentor first.
 - Payment is not built yet: it needs a payment provider key, which the user adds under Integrations when they want it.
 - No sign-in yet: My bookings is found by the owner's name.
