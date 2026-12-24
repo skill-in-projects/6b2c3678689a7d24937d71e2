@@ -21,7 +21,15 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Book saves a job as "waiting" and answers at once.
 - A background worker takes the oldest waiting job, marks it "in_progress", asks the stand-in sitter calendar (4 seconds per call, one booking per visit time), then marks it "done" or "rejected" with a note.
 - My bookings and the Operator view refresh every 3 seconds while a job is still waiting or in progress.
-- Known gaps, for later steps: a job stuck "in_progress" after a crash or error stays that way; no retries yet.
+- Known gaps, for later steps: a job stuck "in_progress" after a crash or error stays that way.
+
+## Retries (step 2: trying again when a call fails)
+- The stand-in calendar fails about 1 call in 3. `POST /api/bookings/outage` makes it fail every call for 1 minute (Operator view button "Take the calendar down for 1 minute").
+- The worker tries up to 4 times (MAX_TRIES in the frontend, MaxTries in the worker), waiting 2, 4, then 8 seconds between tries. Each try is counted in the `attempts` column and shown as "Tries" in the Operator view.
+- While waiting for the next try the status is "retrying": My bookings shows "Trying again (n of 4)".
+- After the last failed try the status is "failed": "Could not confirm".
+- A clash for the same visit time still ends as "rejected" at once, with no retry.
+- Decision still open (the user decides): how long to keep retrying during an outage before giving up. Currently 4 tries.
 
 ## Decisions the user made
 - App name: Cat Sitter Booking. Design: owners book and pay, a queue passes each booking to the sitter's calendar and a payment provider.

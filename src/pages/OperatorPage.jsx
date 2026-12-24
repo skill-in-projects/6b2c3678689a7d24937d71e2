@@ -8,6 +8,18 @@ export default function OperatorPage() {
   const [bookings, setBookings] = useState([])
   const [error, setError] = useState('')
   const [updatedAt, setUpdatedAt] = useState(null)
+  const [testMessage, setTestMessage] = useState('')
+
+  // Test switch: the stand-in calendar fails every call for one minute.
+  async function breakCalendar() {
+    setTestMessage('')
+    try {
+      await api('/api/bookings/outage', { method: 'POST' })
+      setTestMessage('The stand-in calendar is down for 1 minute. Press Book on a visit to watch the retries.')
+    } catch (err) {
+      setTestMessage(err.message)
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -34,11 +46,17 @@ export default function OperatorPage() {
           <h1>Operator view</h1>
           <p className="lead">Every booking, newest first. Refreshes every {REFRESH_SECONDS} seconds.</p>
         </div>
-        <button type="button" className="button secondary" onClick={load}>
-          Refresh now
-        </button>
+        <div className="actions">
+          <button type="button" className="button secondary" onClick={load}>
+            Refresh now
+          </button>
+          <button type="button" className="button secondary" onClick={breakCalendar}>
+            Take the calendar down for 1 minute
+          </button>
+        </div>
       </div>
 
+      {testMessage && <p className="success">{testMessage}</p>}
       {error && <p className="error">{error}</p>}
       {updatedAt && <p className="muted">Last updated {updatedAt.toLocaleTimeString()}</p>}
 
@@ -53,6 +71,7 @@ export default function OperatorPage() {
                 <th>Owner</th>
                 <th>Visit</th>
                 <th>Status</th>
+                <th>Tries</th>
                 <th>Booked</th>
               </tr>
             </thead>
@@ -63,9 +82,10 @@ export default function OperatorPage() {
                   <td>{booking.ownerName}</td>
                   <td>{formatDate(booking.visitAt)}</td>
                   <td>
-                    <span className="badge">{statusLabel(booking.status)}</span>
+                    <span className="badge">{statusLabel(booking)}</span>
                     {booking.resultNote && <div className="muted">{booking.resultNote}</div>}
                   </td>
+                  <td>{booking.attempts}</td>
                   <td>{formatDate(booking.createdAt)}</td>
                 </tr>
               ))}

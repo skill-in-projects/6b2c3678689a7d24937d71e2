@@ -80,7 +80,7 @@ export default function MyBookingsPage() {
               {booking.notes && <p className="muted">{booking.notes}</p>}
               {booking.resultNote && <p className="muted">{booking.resultNote}</p>}
             </div>
-            <span className="badge">{statusLabel(booking.status)}</span>
+            <span className="badge">{statusLabel(booking)}</span>
           </article>
         ))}
       </div>
