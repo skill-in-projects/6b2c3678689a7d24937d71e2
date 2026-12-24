@@ -21,7 +21,10 @@ Cat owners book a sitter to visit their cat while they are away. Each booking is
 - Reviews page (`#/reviews`), linked from the menu: a rating from 1 to 5 (dropdown), a comment and the owner's name. The page shows the average and every review, newest first.
 - There is one stand-in sitter, so reviews are about the sitter in general (no sitter name field).
 - Table `public.sitter_reviews`, created on first use. Rating must be 1 to 5; comment up to 1000 characters.
-- API: `GET /api/reviews` (all, newest first, up to 100), `POST /api/reviews` (body: `ownerName`, `rating`, `comment`).
+- API: `GET /api/reviews` (all, newest first, up to 100), `POST /api/reviews` (body: `ownerName`, `rating`, `comment`), `DELETE /api/reviews/{id}`.
+- Reviews page: each review has Delete with a confirm step ("Yes, delete" / "Cancel"). Sort by newest or highest rating, and show all ratings or one star count (sorting and filtering happen in the page on the loaded reviews).
+- Home page shows the average rating and the number of reviews, with a link to Reviews.
+- No sign-in yet, so anyone can delete any review (decided by the user to add delete; sign-in would limit it later).
 
 ## Queue (step 1: a queue separates asking from doing)
 - Book saves a job as "waiting" and answers at once.
