@@ -46,6 +46,14 @@ p {
   color: #fff;
 }
 
+.brand-logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}
+
 .brand {
   color: #fff;
   font-weight: 700;
