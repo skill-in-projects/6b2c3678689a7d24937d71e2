@@ -84,7 +84,7 @@ export default function ReviewsPage() {
   return (
     <section className="narrow">
       <GingerCat className="side-cat" />
-      <h1>Reviews</h1>
+      <h1>What cat owners say</h1>
       <p className="lead">
         {average
           ? `Average rating ${average} out of 5, from ${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}.`
