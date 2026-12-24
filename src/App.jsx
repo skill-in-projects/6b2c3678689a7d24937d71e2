@@ -23,8 +23,7 @@ export default function App() {
     <HashRouter>
       <header className="topbar">
         <NavLink to="/" className="brand">
-          <img src="qa-logo.png" alt="" className="brand-logo" />
-          Whiskers Visits
+          🐾 Cat Sitter Booking
         </NavLink>
         <nav className="nav">
           <NavLink to="/book">Book a visit</NavLink>
